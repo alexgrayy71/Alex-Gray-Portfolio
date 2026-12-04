@@ -71,7 +71,7 @@ body:not(.compact) main{display:none}
 .listhead .count{color:var(--grey)}
 .list{list-style:none;margin:0 auto;padding:0;max-width:1100px}
 .list>li{border-bottom:1px solid #ececec}
-.row{display:grid;grid-template-columns:240px minmax(0,1fr) auto 36px;align-items:center;column-gap:clamp(16px,3vw,40px);padding:20px 0}
+.row{display:grid;grid-template-columns:240px minmax(0,1fr) 36px;align-items:center;column-gap:clamp(16px,3vw,40px);padding:20px 0}
 .pic{aspect-ratio:1/1;background:var(--soft);overflow:hidden;position:relative}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .row:hover .pic img{transform:scale(1.03)}
@@ -89,6 +89,9 @@ body:not(.compact) main{display:none}
 .stat{font-family:var(--mono);text-align:right;max-width:17ch;line-height:1.5}
 .stat .n{display:block;font-size:16px;color:var(--ink)}
 .stat .l{display:block;margin-top:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+.badge{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:5px 9px;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.row:hover .badge,.row:focus-visible .badge{opacity:1;transform:none}
+@media (hover:none){.badge{opacity:1;transform:none}}
 .go{width:36px;height:36px;border:1px solid #d9d9d9;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background-color .2s ease,color .2s ease,border-color .2s ease}
 .go svg{width:16px;height:16px;display:block}
 .row:hover .go,.row:focus-visible .go{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -138,6 +141,10 @@ body:not(.compact) main{display:none}
   main{padding-top:40px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   body.compact .brand{padding:32px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
   .foot{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  body:not(.compact) .brand{align-items:flex-start;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .foot{top:0;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;pointer-events:none;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+  .foot .left{align-self:flex-end;text-align:right;max-width:20ch}
+  .foot .right{align-self:flex-end;pointer-events:auto}
 }
 @media (max-width:720px){
   .row{grid-template-columns:minmax(0,1fr) 36px;row-gap:14px}
@@ -147,7 +154,6 @@ body:not(.compact) main{display:none}
   .rel .s{grid-column:2}
   .pic{grid-column:1/-1}
   .info{grid-column:1}
-  .stat{grid-column:1;text-align:left;max-width:none}
   .go{grid-column:2;grid-row:2;align-self:end}
 }
 @media (prefers-reduced-motion:reduce){main,.foot{transition:none}.pic img,.arrow{transition:none}}
@@ -177,13 +183,14 @@ var ARTISTS = [
   {name:"Lex Amarni",          img:"img/lex-amarni.jpg",          pos:23, platform:"TikTok",              work:["Fan Page"], posts:6},
   {name:"glaive",              img:"img/glaive.jpg",              pos:12, platform:"TikTok",              work:["Fan Page"], posts:6},
   {name:"halfadedd",           img:"img/halfadedd.jpg",           pos:27, platform:"TikTok",              work:["Fan Page"], posts:6},
+  {name:"osk",                  img:"img/osk.jpg",                  pos:50, platform:"TikTok",              work:["Fan Page"], posts:6},
   {name:"Something Something", img:"img/something-something.jpg", pos:50, platform:"TikTok · Instagram", work:["Fan Page","Nostalgia Page"], posts:6},
   {name:"SKIIFUEGO",           img:"img/skiifuego.jpg",           pos:6,  platform:"TikTok · Instagram", work:["Fan Page"], posts:6},
   {name:"Z3ak",                img:"img/z3ak.jpg",                pos:6,  platform:"TikTok",              work:["Fan Page"], posts:6}
 ];
 /* ===================== */
 
-var LISTENERS = ["800K","800K","5M","3M","2M","400K","50M","20K","40K"];
+var LISTENERS = ["800K","800K","5M","3M","2M","400K","360K","50M","20K","40K"];
 
 var ACTIVE = [
   "September 2026 – Present",
@@ -192,6 +199,7 @@ var ACTIVE = [
   "April 2026 – September 2026",
   "November 2026 – Present",
   "October 2026 – Present",
+  "December 2026 – Present",
   "July 2026 – Present",
   "October 2026",
   "November 2026 – Present"
@@ -246,6 +254,10 @@ var DETAILS = {
     stats:["25K+","3K+","80+"],
     releases:[["Doom","Album","1M streams","img/art-doom.jpg"]]
   },
+  "osk": {
+    about:"",
+    releases:[["yung osk","Album","800K streams","img/art-yung-osk.jpg"],["Gyaru","","1.6M streams","img/art-gyaru.jpg"]]
+  },
   "Something Something": {
     about:"Something Something asked me to run social media for one of their artists. One account covers performances and new music rollouts, and the other is a throwback page of nostalgic content from across the artist's career. Both TikTok pages have grown past 10K and 5K followers, and the Instagram accounts keep growing steadily.",
     stats:["1M+","60K+","1.7K+"]
@@ -277,11 +289,10 @@ var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 
 function rowHtml(a, i){
   var work = a.work.map(function(w){ return "<li>"+w+"</li>"; }).join("");
   return '<li><a class="row" href="#'+a.slug+'">'
-    + '<div class="pic">'+pic(a)+'</div>'
+    + '<div class="pic">'+pic(a)+'<span class="badge">'+a.listeners+' monthly listeners</span></div>'
     + '<div class="info"><h3 class="who">'+a.name+'</h3><p class="meta">'+a.platform+'</p>'
     + '<div class="credits"><span class="lab">Work</span><ul>'+work+'</ul></div>'
     + '<div class="credits"><span class="lab">Active</span><span>'+a.active+'</span></div></div>'
-    + '<div class="stat"><span class="n">'+a.listeners+'</span><span class="l">Spotify monthly listeners</span></div>'
     + '<span class="go" aria-hidden="true">'+ARROW+'</span></a></li>';
 }
 
@@ -317,11 +328,14 @@ function artistHtml(a){
 
   var html = '<div class="artist"><a class="back" href="#portfolio" aria-label="Back to portfolio">&lt;</a><h1>'+a.name+'</h1>'
     + '<div class="intro"><div class="pic">'+pic(a)+'</div>'
-    + '<div><p class="about'+(d ? '' : ' soon')+'">'+about+'</p>'
+    + '<div>'+(about ? '<p class="about'+(d ? '' : ' soon')+'">'+about+'</p>' : '')
     + (chips ? '<div class="links">'+chips+'</div>' : '')
     + '<div class="pills">'+pills+'</div></div></div>';
 
-  if(d){
+  if(d && !d.stats){
+    html += '<div class="sec"><div class="listhead"><span>Results</span></div><p class="about soon" style="padding:28px 0 36px">Coming soon.</p></div>';
+  }
+  if(d && d.stats){
     var labels = ["Views","Likes","Followers"];
     html += '<div class="sec"><div class="listhead"><span>Results</span></div><div class="stats">'
       + d.stats.map(function(s,i){ return '<div><span class="n">'+s+'</span><span class="l">'+labels[i]+'</span></div>'; }).join("")
