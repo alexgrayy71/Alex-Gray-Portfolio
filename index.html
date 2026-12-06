@@ -121,6 +121,7 @@ body:not(.compact) main{display:none}
 .pill .pl{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:28px 0 36px;border-bottom:1px solid #ececec}
 .stats .n{display:block;font-family:var(--geist);font-weight:500;font-size:clamp(28px,6.5vw,80px);letter-spacing:-.04em;line-height:1}
+.stats .dot{margin:0 .035em}
 .stats .l{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
 .rels{list-style:none;margin:0;padding:0}
 .rel{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:4px 20px;padding:16px 0;border-bottom:1px solid #ececec}
@@ -213,7 +214,7 @@ var DETAILS = {
   "Puresnow": {
     handles:[["TikTok","@puresnowhq"]],
     about:"I started with PureSnow's team in September, making fan content from assets management supplies: live performance clips, music-led edits and trend-driven posts that promote the artist and keep a steady social presence.",
-    stats:["7.4M+","1.2M+","4.4K+"],
+    stats:["7.7M+","1.3M+","4.5K+"],
     releases:[["puresnow","EP","8.5M streams","img/art-puresnow-ep.jpg"],["i'm never looking back","","7.6M streams","img/art-im-never-looking-back.jpg"],["get out of my head","Album","6M streams","img/art-get-out-of-my-head.jpg"]]
   },
   "earfzilla": {
@@ -235,13 +236,13 @@ var DETAILS = {
   "glaive": {
     handles:[["TikTok","@ashevillegrimreaper"]],
     about:"In November I took over an existing glaive fan page after his management team liked my approach to creative, trend-led fan content. I make short-form edits and meme-driven posts that lean on TikTok trends, viral formats and platform-native styles to drive engagement and growth.",
-    stats:["30K+","7K+","130+"],
+    stats:["50K+","10K+","200+"],
     releases:[["meant to be ft. tiffany day","","2.2M streams","img/art-meant-to-be.jpg"],["asheganistan","","750K streams","img/art-asheganistan.jpg"],["pardon my french","","400K streams","img/art-pardon-my-french.jpg"]]
   },
   "halfadedd": {
     handles:[["TikTok","@halfading"]],
     about:"In October I started making content for halfadedd's TikTok with his team. I work from footage and assets that management provides and cut fan-engaging edits that mix performance footage, music and artist-focused posts with current trends and formats.",
-    stats:["110K+","15K+","230+"],
+    stats:["120K+","15K+","240+"],
     releases:[["23","","1.4M streams","img/art-23.jpg"],["into it","","1.1M streams","img/art-into-it.jpg"],["faded world","Album","939K streams","img/art-faded-world.jpg"]]
   },
   "SKIIFUEGO": {
@@ -344,7 +345,7 @@ function artistHtml(a){
   if(d && d.stats){
     var labels = ["Views","Likes","Followers"];
     html += '<div class="sec"><div class="listhead"><span>Results</span></div><div class="stats">'
-      + d.stats.map(function(s,i){ return '<div><span class="n">'+s+'</span><span class="l">'+labels[i]+'</span></div>'; }).join("")
+      + d.stats.map(function(s,i){ return '<div><span class="n">'+s.replace(".",'<span class="dot">.</span>')+'</span><span class="l">'+labels[i]+'</span></div>'; }).join("")
       + '</div></div>';
   }
   if(d && d.releases){
