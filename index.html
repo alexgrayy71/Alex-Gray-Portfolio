@@ -442,6 +442,83 @@ function go(animate){
 
 window.addEventListener("hashchange", function(){ go(true); });
 go(false);
+
+
+/* stone-in-water ripple: clicking the name on the home screen sends a wave out from the click */
+(function(){
+  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var el = document.getElementById("name");
+  if(rm || !el) return;
+  var busy = false;
+  el.addEventListener("click", function(ev){
+    if(busy || document.body.classList.contains("compact")) return;
+    ripple(ev.clientX, ev.clientY);
+  });
+  function ripple(px, py){
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+    var box = el.getBoundingClientRect();
+    var pad = Math.round(fs*0.45);
+    var W = Math.ceil(box.width + pad*2), H = Math.ceil(box.height + pad*2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    var left = box.left - pad, top = box.top - pad;
+    cv.style.cssText = "position:fixed;left:"+left+"px;top:"+top+"px;width:"+W+"px;height:"+H+"px;pointer-events:none;z-index:30";
+    var ctx = cv.getContext("2d", {willReadFrequently:true});
+    ctx.scale(dpr, dpr);
+    ctx.font = cs.fontWeight+" "+fs+"px "+cs.fontFamily;
+    ctx.fillStyle = cs.color; ctx.textBaseline = "alphabetic";
+    var asc = ctx.measureText("x").fontBoundingBoxAscent || fs*0.905;
+    var tn = el.firstChild, txt = el.textContent, rg = document.createRange();
+    for(var i=0;i<txt.length;i++){
+      if(txt.charAt(i) === " ") continue;
+      rg.setStart(tn, i); rg.setEnd(tn, i+1);
+      var rc = rg.getBoundingClientRect();
+      ctx.fillText(txt.charAt(i), rc.left - left, rc.top - top + asc);
+    }
+    var w = cv.width, h = cv.height;
+    var src = ctx.getImageData(0,0,w,h).data, A = new Uint8Array(w*h);
+    for(var q=0;q<A.length;q++) A[q] = src[q*4+3];
+    var out = ctx.createImageData(w,h), od = out.data;
+    var rgb = (cs.color.match(/\d+/g) || [0,0,0]);
+    for(q=0;q<A.length;q++){ od[q*4]=rgb[0]; od[q*4+1]=rgb[1]; od[q*4+2]=rgb[2]; }
+    var cx = (px-left)*dpr, cy = (py-top)*dpr;
+    var V = 560*dpr, WID = 80*dpr, K = 2*Math.PI/(64*dpr), RHO = 110*dpr, DUR = 2.4;
+    busy = true;
+    el.style.color = "transparent";
+    document.body.appendChild(cv);
+    var t0 = performance.now();
+    function done(){ el.style.color = ""; if(cv.parentNode) cv.parentNode.removeChild(cv); busy = false; }
+    function frame(now){
+      var t = (now - t0)/1000;
+      if(t > DUR || document.body.classList.contains("compact")) return done();
+      var R = V*t, amp = 20*dpr*Math.exp(-t/1.2), pinch = 20*dpr*Math.exp(-t/0.45)*Math.cos(t*13);
+      var fade = Math.min(1, t/0.05);
+      for(var y=0;y<h;y++){
+        var dy = y-cy, row = y*w;
+        for(var x=0;x<w;x++){
+          var dx = x-cx, r = Math.sqrt(dx*dx+dy*dy), u = r-R, a;
+          var inRing = u > -3*WID && u < 3*WID, inPinch = r < 2.6*RHO;
+          if(!inRing && !inPinch){ od[(row+x)*4+3] = A[row+x]; continue; }
+          var mag = 0;
+          if(inRing){ var e = u/WID; mag += amp*Math.exp(-e*e)*Math.sin(u*K)*Math.exp(-r/(520*dpr)); }
+          if(inPinch){ var p = r/RHO; mag += pinch*Math.exp(-p*p); }
+          mag *= fade;
+          var ir = r > 0.001 ? 1/r : 0;
+          var sx = x - dx*ir*mag, sy = y - dy*ir*mag;
+          if(sx < 0 || sy < 0 || sx >= w-1 || sy >= h-1){ od[(row+x)*4+3] = 0; continue; }
+          var x0 = sx|0, y0 = sy|0, fx = sx-x0, fy = sy-y0, i0 = y0*w+x0;
+          a = A[i0]*(1-fx)*(1-fy) + A[i0+1]*fx*(1-fy) + A[i0+w]*(1-fx)*fy + A[i0+w+1]*fx*fy;
+          od[(row+x)*4+3] = a;
+        }
+      }
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.putImageData(out,0,0);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
 </script>
 </body>
 </html>
