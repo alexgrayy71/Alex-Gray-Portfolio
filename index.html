@@ -29,6 +29,11 @@ a{color:inherit;text-decoration:none}
 /* Black and grey plaid arrow cursor, the same everywhere including over links */
 html,body,a,button,[tabindex]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cpattern id='p' width='8' height='8' patternUnits='userSpaceOnUse'%3E%3Crect width='8' height='8' fill='%23141414'/%3E%3Crect width='3' height='8' fill='%237a7a7a' opacity='.55'/%3E%3Crect width='8' height='3' fill='%237a7a7a' opacity='.55'/%3E%3Crect x='5' width='1' height='8' fill='%23d0d0d0' opacity='.5'/%3E%3Crect y='5' width='8' height='1' fill='%23d0d0d0' opacity='.5'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M3 2v22l6-5.5 4.2 9.5 3.8-1.7-4.2-9.3H21z' fill='url(%23p)' stroke='white' stroke-width='2.5' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 3 2,auto}
 
+/* idle on the home screen: colours invert */
+html.inv{--bg:#000;--ink:#fff;--grey:#777;--soft:#1c1c1c;--mute:#555}
+html.inv,html.inv body,html.inv a,html.inv button,html.inv [tabindex]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cpattern id='p' width='8' height='8' patternUnits='userSpaceOnUse'%3E%3Crect width='8' height='8' fill='%23e6e6e6'/%3E%3Crect width='3' height='8' fill='%23858585' opacity='.55'/%3E%3Crect width='8' height='3' fill='%23858585' opacity='.55'/%3E%3Crect x='5' width='1' height='8' fill='%23333333' opacity='.5'/%3E%3Crect y='5' width='8' height='1' fill='%23333333' opacity='.5'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M3 2v22l6-5.5 4.2 9.5 3.8-1.7-4.2-9.3H21z' fill='url(%23p)' stroke='black' stroke-width='2.5' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 3 2,auto}
+
+html.invfade::view-transition-group(*),html.invfade::view-transition-old(*),html.invfade::view-transition-new(*){animation-duration:var(--invms,2s)}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* Page-to-page transitions: the name, the portfolio link and a clicked artist photo morph between views */
@@ -47,7 +52,7 @@ html.vt main,html.vt .foot{transition:none}
 .tag:focus-visible{outline:none}
 .arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:transparent;color:var(--ink);transition:background-color .2s ease,color .2s ease}
 .arrow svg{width:14px;height:14px;display:block}
-.tag:hover .arrow,.tag:focus-visible .arrow{background:var(--ink);color:#fff}
+.tag:hover .arrow,.tag:focus-visible .arrow{background:var(--ink);color:var(--bg)}
 
 body.compact .brand{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 .25em;font-size:var(--big);padding:max(48px,6vw) max(32px,env(safe-area-inset-right,0px)) 0 max(32px,env(safe-area-inset-left,0px));background:var(--bg)}
 body.compact .name{font-size:var(--big);letter-spacing:-.04em}
@@ -236,13 +241,13 @@ var DETAILS = {
   "glaive": {
     handles:[["TikTok","@ashevillegrimreaper"]],
     about:"In November I took over an existing glaive fan page after his management team liked my approach to creative, trend-led fan content. I make short-form edits and meme-driven posts that lean on TikTok trends, viral formats and platform-native styles to drive engagement and growth.",
-    stats:["50K+","10K+","250+"],
+    stats:["50K+","11K+","260+"],
     releases:[["meant to be ft. tiffany day","","2.2M streams","img/art-meant-to-be.jpg"],["asheganistan","","750K streams","img/art-asheganistan.jpg"],["pardon my french","","400K streams","img/art-pardon-my-french.jpg"]]
   },
   "halfadedd": {
     handles:[["TikTok","@halfading"]],
     about:"In October I started making content for halfadedd's TikTok with his team. I work from footage and assets that management provides and cut fan-engaging edits that mix performance footage, music and artist-focused posts with current trends and formats.",
-    stats:["125K+","16K+","260+"],
+    stats:["135K+","17K+","260+"],
     releases:[["23","","1.4M streams","img/art-23.jpg"],["into it","","1.1M streams","img/art-into-it.jpg"],["faded world","Album","939K streams","img/art-faded-world.jpg"]]
   },
   "SKIIFUEGO": {
@@ -560,6 +565,33 @@ go(false);
     }
     requestAnimationFrame(frame);
   }
+})();
+
+/* after ~20s idle on the home screen the page inverts; any movement or key brings it back */
+(function(){
+  var root = document.documentElement, last = Date.now(), IDLE = 20000;
+  function setInv(on, animate, ms){
+    if(root.classList.contains("inv") === on) return;
+    var run = function(){ root.classList.toggle("inv", on); };
+    if(animate && document.startViewTransition && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){
+      try{
+        if(ms){ root.style.setProperty("--invms", ms+"ms"); root.classList.add("invfade"); }
+        var vt = document.startViewTransition(run);
+        if(ms) vt.finished.then(function(){ root.classList.remove("invfade"); }, function(){ root.classList.remove("invfade"); });
+        return;
+      }catch(e){ root.classList.remove("invfade"); }
+    }
+    run();
+  }
+  function wake(e){ last = Date.now(); if(root.classList.contains("inv")) setInv(false, true, (e && (e.type === "pointerdown" || e.type === "keydown" || e.type === "touchstart")) ? 0 : 1300); }
+  ["pointermove","pointerdown","keydown","touchstart","wheel","scroll"].forEach(function(n){ addEventListener(n, wake, {passive:true}); });
+  document.addEventListener("click", function(){ root.classList.remove("invfade"); }, true);
+  addEventListener("hashchange", function(){ last = Date.now(); setInv(false, false); });
+  setInterval(function(){
+    var compact = document.body.classList.contains("compact");
+    if(compact){ last = Date.now(); if(root.classList.contains("inv")) setInv(false, false); return; }
+    if(!document.hidden && Date.now() - last >= IDLE) setInv(true, true, 2200);
+  }, 500);
 })();
 </script>
 </body>
