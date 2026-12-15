@@ -125,6 +125,8 @@ body:not(.compact) main{display:none}
 .pill{display:inline-flex;align-items:baseline;gap:8px;padding:7px 14px;border-radius:999px;background:#f3f3f3;font-family:var(--geist);font-weight:400;font-size:14px;line-height:1.2}
 .pill .pl{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:28px 0 36px;border-bottom:1px solid #ececec}
+.stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.stats.s4{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.stats.s4 .n{font-size:clamp(34px,11vw,56px)}}
 .stats .n{display:block;font-family:var(--geist);font-weight:500;font-size:clamp(28px,6.5vw,80px);letter-spacing:-.04em;line-height:1}
 .stats .dot{margin:0 .035em}
 .stats .l{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
@@ -240,7 +242,7 @@ var DETAILS = {
   "PIXY": {
     handles:[["Instagram","@thepixyhub"],["YouTube","PIXY","","https://www.youtube.com/channel/UCJAuWuTG4CVP4UZpExXUI6Q"]],
     about:"From late July I've worked with PIXY's team on an archive-style Instagram account. It carries editorial content on relevant topics to drive fan engagement, selective collaborations with accounts that suit PIXY and her audience, and music video clips that I edit into YouTube Shorts for her official channel.",
-    stats:["4.2M+","350K+","1.2K+"],
+    stats:["4.2M+","350K+","1.2K+","11K+"],
     releases:[["xy","EP","120M streams","img/art-xy.jpg"],["legacy (remix) ft. north west","","6.5M streams","img/art-legacy-remix.jpg"],["madebygod","EP","200K streams","img/art-madebygod.jpg"]]
   },
   "Lex Amarni": {
@@ -360,8 +362,8 @@ function artistHtml(a){
     html += '<div class="sec"><div class="listhead"><span>Results</span></div><p class="about soon" style="padding:28px 0 36px">Coming soon.</p></div>';
   }
   if(d && d.stats){
-    var labels = ["Views","Likes","Followers"];
-    html += '<div class="sec"><div class="listhead"><span>Results</span></div><div class="stats">'
+    var labels = ["Views","Likes","Followers","Subscribers"];
+    html += '<div class="sec"><div class="listhead"><span>Results</span></div><div class="stats'+(d.stats.length > 3 ? ' s4' : '')+'">'
       + d.stats.map(function(s,i){ return '<div><span class="n">'+s.replace(".",'<span class="dot">.</span>')+'</span><span class="l">'+labels[i]+'</span></div>'; }).join("")
       + '</div></div>';
   }
