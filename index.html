@@ -180,24 +180,6 @@ button.fold{justify-content:flex-start;align-items:center;gap:8px;appearance:non
 .trail{position:fixed;z-index:70;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Cpath%20d='M50%205L62%2036L95%2038L69.5%2059L79%2092L50%2073.5L21%2092L30.5%2059L5%2038L38%2036Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath%20d='M50%205L62%2036L95%2038L69.5%2059L79%2092L50%2073.5L21%2092L30.5%2059L5%2038L38%2036Z'%20fill='%23fff'%20stroke='%23fff'%20stroke-width='9'%20stroke-linejoin='round'/%3E%3Cg%20clip-path='url%28%23c%29'%3E%3Crect%20width='100'%20height='100'%20fill='%23262626'/%3E%3Cellipse%20cx='32'%20cy='40'%20rx='11'%20ry='8'%20transform='rotate%28-20%2032%2040%29'%20fill='%23a3a3a3'%20stroke='%23000'%20stroke-width='5'%20stroke-dasharray='38%2010'/%3E%3Cellipse%20cx='66'%20cy='34'%20rx='11'%20ry='8'%20transform='rotate%2825%2066%2034%29'%20fill='%23a3a3a3'%20stroke='%23000'%20stroke-width='5'%20stroke-dasharray='38%2010'/%3E%3Cellipse%20cx='52'%20cy='66'%20rx='11'%20ry='8'%20transform='rotate%285%2052%2066%29'%20fill='%23a3a3a3'%20stroke='%23000'%20stroke-width='5'%20stroke-dasharray='38%2010'/%3E%3Cellipse%20cx='26'%20cy='72'%20rx='11'%20ry='8'%20transform='rotate%2840%2026%2072%29'%20fill='%23a3a3a3'%20stroke='%23000'%20stroke-width='5'%20stroke-dasharray='38%2010'/%3E%3Cellipse%20cx='76'%20cy='66'%20rx='11'%20ry='8'%20transform='rotate%28-35%2076%2066%29'%20fill='%23a3a3a3'%20stroke='%23000'%20stroke-width='5'%20stroke-dasharray='38%2010'/%3E%3Ccircle%20cx='50'%20cy='44'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='40'%20cy='56'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='64'%20cy='52'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='48'%20cy='24'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='36'%20cy='26'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='70'%20cy='50'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='24'%20cy='50'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='86'%20cy='50'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='50'%20cy='82'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='60'%20cy='80'%20r='3'%20fill='%23000'/%3E%3Ccircle%20cx='14'%20cy='40'%20r='3'%20fill='%23000'/%3E%3C/g%3E%3Cpath%20d='M50%205L62%2036L95%2038L69.5%2059L79%2092L50%2073.5L21%2092L30.5%2059L5%2038L38%2036Z'%20fill='none'%20stroke='%23000'%20stroke-width='3.5'%20stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));animation:trail .85s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes trail{0%{opacity:1;transform:rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r)*2.4)) scale(.2)}}
 
-/* easter egg: konami glitch */
-#glo{position:fixed;inset:0;z-index:80;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)}
-#glo::before{content:"";position:absolute;left:0;right:0;height:16vh;top:-16vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.6) 45%,rgba(0,0,0,.14) 60%,transparent);animation:gltrack 1.15s linear infinite}
-#glo.flash{background:#fff;mix-blend-mode:difference}
-#glo.flash::before{display:none}
-@keyframes gltrack{to{top:100vh}}
-html.glitch .brand,html.glitch .foot,html.glitch main{filter:url(#glf)}
-
-/* easter egg: club penguin party */
-#pgs{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
-.pg{position:absolute;will-change:transform}
-.pg .bob{position:relative;animation:pgbob var(--bd,.55s) ease-in-out var(--bl,0s) infinite;transform-origin:50% 100%}
-.pg img{display:block;height:var(--h);width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-.pg .sh{position:absolute;left:12%;right:12%;bottom:-5px;height:16px;background:radial-gradient(ellipse at center,rgba(0,0,0,.3),rgba(0,0,0,0) 70%)}
-html.inv .pg .sh{background:radial-gradient(ellipse at center,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
-@keyframes pgbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-9px) scale(.985,1.025)}}
-.cf{position:absolute;top:0;left:0;will-change:transform}
-
 /* 404 */
 .nf .code{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--grey);margin:6px 0 0}
 .nf .big{font-family:var(--sans);font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(84px,19vw,260px);margin:18px 0 6px}
@@ -431,7 +413,7 @@ function render(){
     view.innerHTML = '<div class="artist nf"><a class="back" href="#portfolio" aria-label="Back to portfolio">&lt;</a>'
       + '<p class="code">ERROR 404 &middot; #' + esc(h) + ' NOT FOUND</p>'
       + '<div class="big">404</div>'
-      + '<p class="msg">this artist hasn\'t been signed yet.</p>'
+      + '<p class="msg">i haven\'t worked with this artist yet ;)</p>'
       + '<p class="try">TRY ONE OF THESE INSTEAD</p>'
       + '<div class="pills">' + pick.map(function(x){ return '<a class="pill" href="#' + x.slug + '">' + x.name + '</a>'; }).join("") + '<a class="pill" href="#portfolio">All artists</a></div></div>';
     return true;
@@ -659,10 +641,9 @@ document.addEventListener("click", function(e){
   var box = document.getElementById(b.getAttribute("aria-controls")); if(box) box.classList.toggle("open", open);
 });
 
-/* ===== easter eggs ===== */
+/* ===== easter eggs: plaid star trail ===== */
 (function(){
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function isHome(){ return !document.body.classList.contains("compact"); }
 
   /* 1. leopard print star trail behind the mouse */
   if(!reduce){
@@ -680,148 +661,6 @@ document.addEventListener("click", function(e){
       document.body.appendChild(el);
     }, {passive:true});
   }
-
-  /* 2. konami code (up up down down left right left right) makes the page glitch for a few seconds */
-  var KON = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight"], ki = 0, glitching = false;
-  function glitch(){
-    if(glitching || reduce) return;
-    glitching = true;
-    var NS = "http://www.w3.org/2000/svg", root = document.documentElement;
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("width","0"); svg.setAttribute("height","0"); svg.setAttribute("aria-hidden","true"); svg.style.cssText = "position:absolute;width:0;height:0";
-    svg.innerHTML = '<filter id="glf" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">'
-      + '<feTurbulence id="glt" type="fractalNoise" baseFrequency="0 0.05" numOctaves="1" seed="2" result="n"/>'
-      + '<feDisplacementMap id="gld" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>'
-      + '<feColorMatrix in="d" type="matrix" values="0 0 0 0 1  0 0 0 0 0  0 0 0 0 .25  0 0 0 1 0" result="r"/><feOffset id="glr" in="r" dx="-5" result="r2"/>'
-      + '<feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 0 0 0 .9  0 0 0 0 1  0 0 0 1 0" result="c"/><feOffset id="glc" in="c" dx="5" result="c2"/>'
-      + '<feMerge><feMergeNode in="r2"/><feMergeNode in="c2"/><feMergeNode in="d"/></feMerge></filter>';
-    document.body.appendChild(svg);
-    var ov = document.createElement("div"); ov.id = "glo"; document.body.appendChild(ov);
-    var t = svg.querySelector("#glt"), d = svg.querySelector("#gld"), r = svg.querySelector("#glr"), c = svg.querySelector("#glc");
-    root.classList.add("glitch");
-    var t0 = performance.now(), DUR = 3300;
-    var iv = setInterval(function(){
-      var p = (performance.now() - t0) / DUR, k = Math.sin(Math.min(1, p) * Math.PI);        // swells then settles
-      var burst = Math.random() < .55 ? 1 : .12;
-      d.setAttribute("scale", String(Math.round(70 * k * burst * Math.random())));
-      t.setAttribute("seed", String(1 + Math.floor(Math.random()*60)));
-      t.setAttribute("baseFrequency", "0 " + (0.015 + Math.random()*0.09).toFixed(3));
-      var s = Math.round(2 + 11 * k * Math.random());
-      r.setAttribute("dx", String(-s)); c.setAttribute("dx", String(s));
-      if(Math.random() < .09 * k + .02){ ov.classList.add("flash"); setTimeout(function(){ ov.classList.remove("flash"); }, 45 + Math.random()*70); }
-    }, 70);
-    setTimeout(function(){
-      clearInterval(iv); root.classList.remove("glitch");
-      if(svg.parentNode) svg.parentNode.removeChild(svg); if(ov.parentNode) ov.parentNode.removeChild(ov);
-      glitching = false;
-    }, DUR);
-  }
-  addEventListener("keydown", function(e){
-    if(e.key === KON[ki]){ ki++; if(ki === KON.length){ ki = 0; glitch(); } }
-    else ki = (e.key === KON[0]) ? 1 : 0;
-  });
-
-  /* 3. club penguin party: mash the space bar 5 times on the home page (or tap 5 times on a phone) */
-  var PENG = {a:"img/peng/a.webp",b:"img/peng/b.webp",c:"img/peng/c.webp",d:"img/peng/d.webp",e:"img/peng/e.webp",f:"img/peng/f.webp",g:"img/peng/g.webp"};
-  var META = {a:[160,140],b:[143,140],c:[146,140],d:[119,140],e:[142,125],f:[149,125],g:[242,140]};
-  var loaded = false;
-  function preload(){ if(loaded) return; loaded = true; Object.keys(PENG).forEach(function(k){ var im = new Image(); im.src = PENG[k]; }); }
-  setTimeout(preload, 1800);
-
-  var hits = [], party = null;
-  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function endParty(fast){
-    var p = party; if(!p) return; party = null;
-    clearTimeout(p.t);
-    if(fast){ if(p.root.parentNode) p.root.parentNode.removeChild(p.root); return; }
-    var vh = innerHeight, n = p.els.length;
-    p.els.forEach(function(el, i){
-      var a = el.animate([{transform:"translateY(0)"},{transform:"translateY(-22px) scale(1.02,.98)",offset:.25},{transform:"translateY("+(vh*1.1)+"px)"}], {duration:620, delay:i*45, easing:"ease-in", fill:"forwards"});
-      if(i === n - 1) a.onfinish = function(){ if(p.root.parentNode) p.root.parentNode.removeChild(p.root); };
-    });
-    setTimeout(function(){ if(p.root.parentNode) p.root.parentNode.removeChild(p.root); }, 620 + n*45 + 400);
-  }
-  function startParty(){
-    if(party || !isHome()) return;
-    preload();
-    var vw = innerWidth, vh = innerHeight, narrow = vw < 700;
-    var unit = narrow ? 1 : Math.min(1.35, Math.max(.9, vw/1200));
-    var rows = narrow
-      ? [{b:.19,s:.62,n:3,z:1},{b:.095,s:.8,n:3,z:2},{b:.01,s:.95,n:3,z:3}]
-      : [{b:.2,s:.78,n:5,z:1},{b:.105,s:.95,n:5,z:2},{b:.01,s:1.15,n:4,z:3}];
-    var keys = shuffle(Object.keys(PENG)), pool = keys.slice(), items = [], total = 0, seen = {};
-    rows.forEach(function(r){ total += r.n; });
-    var root = document.createElement("div"); root.id = "pgs"; document.body.appendChild(root);
-    var els = [];
-    rows.forEach(function(r, ri){
-      var slot = vw / r.n;
-      for(var i = 0; i < r.n; i++){
-        if(!pool.length) pool = shuffle(Object.keys(PENG));
-        var k = pool.pop(), m = META[k], h = Math.round(m[1]*r.s*unit), w = Math.round(m[0]*r.s*unit);
-        var cx = (i + .5)*slot + (Math.random() - .5)*slot*.45 + (ri % 2 ? slot*.22 : -slot*.1);
-        var left = Math.max(2, Math.min(vw - w - 2, cx - w/2));
-        var el = document.createElement("div"); el.className = "pg";
-        el.style.cssText = "left:"+left+"px;bottom:"+Math.round(r.b*vh + Math.random()*12)+"px;z-index:"+r.z+";--h:"+h+"px";
-        var bob = document.createElement("div"); bob.className = "bob";
-        if(!reduce) bob.style.cssText = "--bd:"+(.45 + Math.random()*.3).toFixed(2)+"s;--bl:-"+(Math.random()*.6).toFixed(2)+"s";
-        else bob.style.animation = "none";
-        var sh = document.createElement("span"); sh.className = "sh";
-        var im = document.createElement("img"); im.src = PENG[k]; im.alt = ""; im.draggable = false;
-        if(seen[k] || Math.random() < .35) im.style.transform = "scaleX(-1)";
-        seen[k] = 1;
-        bob.appendChild(sh); bob.appendChild(im); el.appendChild(bob); root.appendChild(el);
-        items.push(el);
-      }
-    });
-    els = shuffle(items.slice());
-    party = {root:root, els:els, t:0};
-    els.forEach(function(el, i){
-      var delay = 100 + i*85 + Math.random()*60;
-      if(reduce) el.animate([{opacity:0},{opacity:1}], {duration:300, delay:i*40, fill:"backwards"});
-      else el.animate([
-        {transform:"translateY("+(vh*.9)+"px) scale(.85,1.2)"},
-        {transform:"translateY(-20px) scale(1.04,.96)", offset:.62},
-        {transform:"translateY(0) scale(1,1)"}
-      ], {duration:760, delay:delay, easing:"cubic-bezier(.3,.7,.3,1)", fill:"backwards"});
-    });
-    /* confetti */
-    if(!reduce){
-      var COL = ["#2f49aa","#0099ce","#ff9400","#e8850a","#f21c1c","#ffe600","#2e9a00","#333","#fff"];
-      var cn = narrow ? 34 : 70;
-      for(var j = 0; j < cn; j++){
-        var cf = document.createElement("i"); cf.className = "cf";
-        var cw = 5 + Math.random()*6, ch = cw*(Math.random() < .5 ? 1 : 1.9);
-        cf.style.cssText = "width:"+cw+"px;height:"+ch+"px;background:"+COL[Math.floor(Math.random()*COL.length)]+(Math.random() < .25 ? ";border-radius:50%" : "");
-        root.appendChild(cf);
-        var x0 = Math.random()*vw, sway = (Math.random() - .5)*160, rot = (Math.random() - .5)*900;
-        cf.animate([
-          {transform:"translate("+x0+"px,-30px) rotate(0deg)", opacity:1},
-          {transform:"translate("+(x0 + sway)+"px,"+(vh*1.05)+"px) rotate("+rot+"deg)", opacity:1}
-        ], {duration:2600 + Math.random()*2800, delay:200 + Math.random()*2200, easing:"cubic-bezier(.3,.4,.6,1)", fill:"both"});
-      }
-    }
-    party.t = setTimeout(function(){ endParty(false); }, 9500);
-  }
-  function hit(){
-    var now = Date.now(); hits.push(now);
-    hits = hits.filter(function(t){ return now - t <= 2300; });
-    if(hits.length >= 5){ hits = []; startParty(); }
-  }
-  addEventListener("keydown", function(e){
-    if(!isHome()) return;
-    if(e.code === "Space" || e.key === " "){
-      var tg = e.target && e.target.tagName; if(tg === "INPUT" || tg === "TEXTAREA" || tg === "SELECT") return;
-      e.preventDefault();
-      if(!e.repeat) hit();
-    }
-  });
-  addEventListener("pointerdown", function(e){
-    if(e.pointerType !== "touch" || !isHome()) return;
-    var t = e.target;
-    if(t && t.closest && t.closest("a,button") && !t.closest("#name")) return;
-    hit();
-  }, {passive:true});
-  addEventListener("hashchange", function(){ hits = []; if(party) endParty(true); });
 })();
 </script>
 </body>
