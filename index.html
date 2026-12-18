@@ -48,6 +48,15 @@ html.vt main,html.vt .foot{transition:none}
 .brand a{pointer-events:auto;transform-origin:0 0;white-space:nowrap}
 .name{display:block;font-family:var(--sans);font-weight:700;letter-spacing:-.04em;line-height:1;font-size:clamp(52px,15vw,220px)}
 
+/* santa hat on the first letter of the name */
+.name{position:relative}
+.hat{position:absolute;left:0;top:-.13em;width:.56em;height:.5em;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M8 62 C14 30 38 6 70 8 C80 9 86 14 88 22 C80 20 74 24 74 34 C74 46 80 56 86 66 Z' fill='%23d6252b'/><path d='M8 62 C14 30 38 6 70 8 C66 22 56 40 44 62 Z' fill='%23e8454a' opacity='.55'/><rect x='2' y='56' width='94' height='22' rx='11' fill='%23ffffff' stroke='%23d9d9d9' stroke-width='1.5'/><circle cx='86' cy='20' r='11' fill='%23ffffff' stroke='%23d9d9d9' stroke-width='1.5'/></svg>") center/contain no-repeat;transform:rotate(-14deg);transform-origin:50% 90%;transition:transform .25s ease;cursor:pointer}
+.hat:hover{transform:rotate(-6deg) scale(1.08)}
+.name[style*='transparent'] .hat{opacity:0}
+.xm{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:hidden}
+.xm-fly{position:absolute;left:0;will-change:transform}
+.xm-fly svg{display:block;width:100%;height:auto;overflow:visible}
+.xm-note{position:absolute;font-family:Arial,sans-serif;font-weight:700;line-height:1;will-change:transform,opacity}
 .tag{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-family:var(--mono);font-weight:400;font-size:15px;line-height:1;color:var(--ink)}
 .tag:focus-visible{outline:none}
 .arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:transparent;color:var(--ink);transition:background-color .2s ease,color .2s ease}
@@ -662,6 +671,64 @@ document.addEventListener("click", function(e){
       document.body.appendChild(el);
     }, {passive:true});
   }
+})();
+
+/* santa hat: auto-removes on 1 Jan 2027; click or tap it and santa flies across with a Merry Christmas banner while music notes fall and fade */
+(function(){
+  if(new Date() >= new Date(2027, 0, 1)) return;
+  var nm = document.getElementById("name");
+  if(!nm || !nm.animate) return;
+  var hat = document.createElement("span");
+  hat.className = "hat"; hat.setAttribute("role","img"); hat.setAttribute("aria-label","Santa hat. Click for a surprise.");
+  nm.appendChild(hat);
+  var SVG = '<svg viewBox="0 0 1200 190" xmlns="http://www.w3.org/2000/svg"><g><path d="M4 40 H372 L350 92 L372 144 H4 Z" fill="#d6252b" stroke="#8f1519" stroke-width="3"/><path d="M4 40 H372 L350 92 L372 144 H4 Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6" transform="translate(0 0) scale(.985 .94) translate(3 6)"/><text x="176" y="105" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#fff" letter-spacing="-.5">Merry Christmas!</text></g><path d="M372 92 Q 382 100 392 112" fill="none" stroke="#6b4a2a" stroke-width="3"/><g><path d="M392 98 q0 52 52 52 h126 q26 0 26 -26 v-26 Z" fill="#d6252b" stroke="#8f1519" stroke-width="3"/><path d="M404 104 H592" stroke="#f0c040" stroke-width="5" stroke-linecap="round"/><path d="M384 168 H602 q26 0 26 -28 q-18 14 -38 14 H410 q-18 0 -26 14 Z" fill="none"/><path d="M388 170 H610 q24 0 24 -26" fill="none" stroke="#e0b030" stroke-width="7" stroke-linecap="round"/><path d="M430 150 v20 M560 150 v20" stroke="#e0b030" stroke-width="5"/><circle cx="500" cy="62" r="19" fill="#f2c9a0"/><path d="M478 66 q22 50 44 0 q-22 14 -44 0z" fill="#fff"/><path d="M480 58 q20 -44 42 -4 l-4 8 q-18 -14 -34 0z" fill="#d6252b"/><rect x="476" y="54" width="48" height="10" rx="5" fill="#fff"/><circle cx="522" cy="40" r="7" fill="#fff"/><circle cx="493" cy="62" r="2.2" fill="#222"/><circle cx="507" cy="62" r="2.2" fill="#222"/><path d="M468 108 q32 -40 64 0 z" fill="#d6252b"/><path d="M570 82 q18 -8 24 8" fill="none" stroke="#d6252b" stroke-width="9" stroke-linecap="round"/><circle cx="598" cy="94" r="6" fill="#fff"/></g><path d="M628 128 H 660 M 790 126 H 830 M 920 126 H 960" fill="none" stroke="#6b4a2a" stroke-width="3"/><g transform="translate(640 0)"><g stroke="#5a3a22" stroke-width="7" stroke-linecap="round"><path d="M30 138 l-10 40"/><path d="M52 138 l6 40"/><path d="M96 138 l-8 40"/><path d="M118 138 l10 38"/></g><ellipse cx="74" cy="122" rx="52" ry="24" fill="#8a5a36"/><path d="M112 108 L140 76 L158 84 L132 124 Z" fill="#8a5a36"/><ellipse cx="158" cy="80" rx="18" ry="14" fill="#8a5a36" transform="rotate(-15 158 80)"/><circle cx="172" cy="82" r="4" fill="#2a1a10"/><circle cx="152" cy="74" r="2.6" fill="#fff"/><circle cx="152.6" cy="74.4" r="1.2" fill="#111"/><g stroke="#4a2f1a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M144 66 l-4 -26 m4 14 l-14 -8 m18 -6 l8 -16"/><path d="M152 64 l6 -24 m-6 12 l14 -8"/></g><rect x="4" y="112" width="12" height="8" rx="3" fill="#d6252b"/></g><g transform="translate(790 0)"><g stroke="#5a3a22" stroke-width="7" stroke-linecap="round"><path d="M30 138 l-10 40"/><path d="M52 138 l6 40"/><path d="M96 138 l-8 40"/><path d="M118 138 l10 38"/></g><ellipse cx="74" cy="122" rx="52" ry="24" fill="#8a5a36"/><path d="M112 108 L140 76 L158 84 L132 124 Z" fill="#8a5a36"/><ellipse cx="158" cy="80" rx="18" ry="14" fill="#8a5a36" transform="rotate(-15 158 80)"/><circle cx="172" cy="82" r="4" fill="#2a1a10"/><circle cx="152" cy="74" r="2.6" fill="#fff"/><circle cx="152.6" cy="74.4" r="1.2" fill="#111"/><g stroke="#4a2f1a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M144 66 l-4 -26 m4 14 l-14 -8 m18 -6 l8 -16"/><path d="M152 64 l6 -24 m-6 12 l14 -8"/></g><rect x="4" y="112" width="12" height="8" rx="3" fill="#d6252b"/></g><g transform="translate(940 0)"><g stroke="#5a3a22" stroke-width="7" stroke-linecap="round"><path d="M30 138 l-10 40"/><path d="M52 138 l6 40"/><path d="M96 138 l-8 40"/><path d="M118 138 l10 38"/></g><ellipse cx="74" cy="122" rx="52" ry="24" fill="#8a5a36"/><path d="M112 108 L140 76 L158 84 L132 124 Z" fill="#8a5a36"/><ellipse cx="158" cy="80" rx="18" ry="14" fill="#8a5a36" transform="rotate(-15 158 80)"/><circle cx="172" cy="82" r="7" fill="#e8222a"/><circle cx="152" cy="74" r="2.6" fill="#fff"/><circle cx="152.6" cy="74.4" r="1.2" fill="#111"/><g stroke="#4a2f1a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M144 66 l-4 -26 m4 14 l-14 -8 m18 -6 l8 -16"/><path d="M152 64 l6 -24 m-6 12 l14 -8"/></g><rect x="4" y="112" width="12" height="8" rx="3" fill="#d6252b"/></g></svg>';
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var running = false;
+  var NOTES = ["\u266A","\u266B","\u2669","\u266C"];
+  var COLS = ["#d6252b","#1f7a3a","#c99a1a","#d6252b","#1f7a3a"];
+  function note(rect, host){
+    var n = document.createElement("span");
+    n.className = "xm-note"; n.textContent = NOTES[Math.floor(Math.random()*NOTES.length)];
+    var c = COLS[Math.floor(Math.random()*COLS.length)];
+    n.style.color = (Math.random() < .3) ? "var(--ink)" : c;
+    var fs = 18 + Math.random()*20; n.style.fontSize = fs + "px";
+    n.style.left = (rect.left + Math.random()*rect.width) + "px";
+    n.style.top = (rect.top + rect.height*.55 + Math.random()*rect.height*.3) + "px";
+    host.appendChild(n);
+    var drift = (Math.random()*80 - 40), fall = 140 + Math.random()*Math.max(140, innerHeight*.35), rot = (Math.random()*80 - 40);
+    var a = n.animate([
+      {transform:"translate(0,0) rotate(0deg)", opacity:0},
+      {transform:"translate("+(drift*.2)+"px,"+(fall*.12)+"px) rotate("+(rot*.3)+"deg)", opacity:1, offset:.12},
+      {transform:"translate("+drift+"px,"+fall+"px) rotate("+rot+"deg)", opacity:0}
+    ], {duration:1800 + Math.random()*1400, easing:"cubic-bezier(.3,.1,.7,1)", fill:"forwards"});
+    a.onfinish = function(){ n.remove(); };
+  }
+  function fly(){
+    if(running) return; running = true;
+    var host = document.createElement("div"); host.className = "xm"; host.setAttribute("aria-hidden","true");
+    var W = Math.min(Math.max(innerWidth*1.1, 560), 1100);
+    var g = document.createElement("div"); g.className = "xm-fly"; g.style.width = W + "px";
+    g.style.top = Math.max(10, innerHeight*.1) + "px";
+    g.innerHTML = SVG; host.appendChild(g); document.body.appendChild(host);
+    if(reduce){
+      g.style.left = Math.max(0,(innerWidth - W)/2) + "px";
+      var f = g.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}], {duration:3000});
+      f.onfinish = function(){ host.remove(); running = false; };
+      return;
+    }
+    var dur = Math.max(5500, Math.min(9500, (innerWidth + W)*6.5));
+    var fl = g.animate([{transform:"translateX("+(-W)+"px)"},{transform:"translateX("+innerWidth+"px)"}], {duration:dur, easing:"linear", fill:"forwards"});
+    var svg = g.firstChild;
+    svg.animate([{transform:"translateY(0) rotate(-1deg)"},{transform:"translateY(-14px) rotate(1deg)"},{transform:"translateY(0) rotate(-1deg)"}], {duration:1300, iterations:Infinity, easing:"ease-in-out"});
+    var t = setInterval(function(){
+      var r = g.getBoundingClientRect();
+      if(r.right < 0 || r.left > innerWidth) return;
+      var vis = {left:Math.max(0,r.left), width:Math.min(r.right,innerWidth) - Math.max(0,r.left), top:r.top, height:r.height};
+      note(vis, host); if(Math.random() < .6) note(vis, host);
+    }, 110);
+    fl.onfinish = function(){ clearInterval(t); setTimeout(function(){ host.remove(); running = false; }, 3600); g.style.display = "none"; };
+  }
+  hat.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); fly(); });
 })();
 </script>
 </body>
