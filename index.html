@@ -555,17 +555,19 @@ addEventListener("keydown", function(e){
     return;
   }
   if(k === "ArrowRight"){
-    if(curView === "list"){ e.preventDefault(); location.hash = "#" + (lastArtist || ARTISTS[0].slug); }
+    if(curView === "list"){ e.preventDefault(); var first = ARTISTS.filter(function(x){ return !listFilter || COUNTRY[x.name] === listFilter; })[0] || ARTISTS[0]; location.hash = "#" + (lastArtist || first.slug); }
     else if(curView !== "artist" && !document.querySelector(".artist.nf")){ e.preventDefault(); location.hash = "#portfolio"; }
     return;
   }
   if((k === "ArrowUp" || k === "ArrowDown") && curView === "artist"){
     e.preventDefault();
     if(e.repeat) return;
-    var i = -1; ARTISTS.forEach(function(x, n){ if(x.slug === curSlug) i = n; });
+    var pool = ARTISTS.filter(function(x){ return !listFilter || COUNTRY[x.name] === listFilter; });
+    var i = -1; pool.forEach(function(x, n){ if(x.slug === curSlug) i = n; });
+    if(i < 0){ pool = ARTISTS; pool.forEach(function(x, n){ if(x.slug === curSlug) i = n; }); }
     if(i < 0) return;
-    var n2 = (i + (k === "ArrowDown" ? 1 : -1) + ARTISTS.length) % ARTISTS.length;
-    location.hash = "#" + ARTISTS[n2].slug;
+    var n2 = (i + (k === "ArrowDown" ? 1 : -1) + pool.length) % pool.length;
+    location.hash = "#" + pool[n2].slug;
   }
 });
 
